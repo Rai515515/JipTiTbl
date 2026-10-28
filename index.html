@@ -490,7 +490,7 @@ const WEEK = {
 
 /* ────────────────────────────────────────
    CLINICAL POSTINGS — ROTATION  (all 45 weeks)
-   type: "posting" | "exam" | "vacation"
+   type: "posting" | "exam" | "vacation" | "tba" (unconfirmed week — not counted for clinic attribution)
 ───────────────────────────────────────── */
 const CP = [
   {s:"2026-04-20",e:"2026-05-03",sub:"Pulmonary Medicine",                    type:"posting"},
@@ -508,18 +508,22 @@ const CP = [
   {s:"2026-09-14",e:"2026-09-27",sub:"Ophthalmology",                         type:"posting"},
   {s:"2026-09-28",e:"2026-10-11",sub:"Community Medicine",                    type:"posting"},
   {s:"2026-10-12",e:"2026-10-25",sub:"Community Medicine",                    type:"posting"},
-  {s:"2026-10-26",e:"2026-11-01",sub:"IA-2",                                  type:"exam"},
-  {s:"2026-11-02",e:"2026-11-08",sub:"Community Medicine",                    type:"posting"},
+  /* From 26.10.2026: Revised Clinical Postings Schedule, Circular No. JIP-KKL/Acad.23-III.TC/Circular(R)/2026
+     dated 16.10.2026 — BATCH C column. 04.01–31.01.2027 split is tentative ("subject to SPANDAN dates").
+     Send Up Exam follows 28.02.2027 (no dates issued yet). */
+  {s:"2026-10-26",e:"2026-11-08",sub:"Community Medicine",                    type:"posting"},
   {s:"2026-11-09",e:"2026-11-15",sub:"IA-2 Exam",                             type:"exam"},
-  {s:"2026-11-16",e:"2026-11-22",sub:"ENT",                                   type:"posting"},
-  {s:"2026-11-23",e:"2026-12-06",sub:"ENT",                                   type:"posting"},
-  {s:"2026-12-07",e:"2026-12-20",sub:"Ophthalmology",                         type:"posting"},
+  {s:"2026-11-16",e:"2026-11-29",sub:"ENT",                                   type:"posting"},
+  {s:"2026-11-30",e:"2026-12-13",sub:"ENT",                                   type:"posting"},
+  {s:"2026-12-14",e:"2026-12-20",sub:"Casualty",                              type:"posting"},
   {s:"2026-12-21",e:"2026-12-27",sub:"Vacation 🎉",                           type:"vacation"},
-  {s:"2026-12-28",e:"2027-01-10",sub:"Casualty",                              type:"posting"},
-  {s:"2027-01-11",e:"2027-01-21",sub:"Radiodiagnosis (Wk1) / Dentistry (Wk2)",type:"posting"},
-  {s:"2027-01-22",e:"2027-01-31",sub:"IA-3",                                  type:"exam"},
+  {s:"2026-12-28",e:"2027-01-03",sub:"Casualty",                              type:"posting"},
+  {s:"2027-01-04",e:"2027-01-10",sub:"Radiodiagnosis",                        type:"posting"},
+  {s:"2027-01-11",e:"2027-01-17",sub:"Dentistry",                             type:"posting"},
+  {s:"2027-01-18",e:"2027-01-24",sub:"TBA — subject to SPANDAN dates",        type:"tba"},
+  {s:"2027-01-25",e:"2027-01-31",sub:"IA-3 Exam (tentative)",                 type:"exam"},
   {s:"2027-02-01",e:"2027-02-14",sub:"Ophthalmology",                         type:"posting"},
-  {s:"2027-02-15",e:"2027-02-28",sub:"Ophthalmology — Send Up Exam",          type:"exam"},
+  {s:"2027-02-15",e:"2027-02-28",sub:"Ophthalmology",                         type:"posting"},
 ];
 
 /* ────────────────────────────────────────
@@ -895,7 +899,7 @@ function rToday(n){
 function rWeek(n){
   const todayDow=n.getDay();
   let html=card("WEEKLY THEORY SCHEDULE",
-    `<div class="sm" style="margin-top:-4px">Venue: Fourth Floor LH-5 · 01.06.2026 – 12.09.2026<br>Slots: 9–12 · 12–1 · 1–2 (free) · 2–3 · 3–4 · 4–5</div>`);
+    `<div class="sm" style="margin-top:-4px">Venue: Fourth Floor LH-5 · from 19.10.2026<br>Slots: 9–12 · 12–1 · 1–2 (free) · 2–3 · 3–4 · 4–5</div>`);
   const z=loadZoneB();
   for(let dow=1;dow<=6;dow++){
     const isToday=dow===todayDow;
