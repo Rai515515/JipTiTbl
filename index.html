@@ -275,8 +275,10 @@ button.cell:active{transform:scale(.95)}
 <script>
 /* ────────────────────────────────────────
    THEORY SCHEDULE  (times in decimal hours) — used by Now/Today
-   Effective 19.10.2026 · Venue: Fourth Floor LH-5
-   Source: Circular No. JIP-KKL/Acad/2023 Batch/7th Sem/Schedule, dated 16.10.2026
+   Effective 16.11.2026–21.11.2026 · Venue: Fourth Floor LH-5
+   (Modular teaching Mon & Tue only: LH-4, Third Floor)
+   Source: Circular No. JIP-KKL/Acad/2023 Batch/7th Sem(2)/Schedule, dated 12.11.2026
+   Afternoon slots now start 2:15 PM (14.25) and end 5:15 PM (17.25)
    • Clinics 09:00–12:00
    • 12:00–13:00 class slot (subject varies by day)
    • 13:00–14:00 free period (no scheduled class)
@@ -284,38 +286,38 @@ button.cell:active{transform:scale(.95)}
 ───────────────────────────────────────── */
 const TH = {
   1:[ // Monday
-    {s:9,  e:12, sub:"Clinics",           type:"clinic"},
-    {s:12, e:13, sub:"ENT",               type:"theory"},
-    {s:14, e:15, sub:"Medicine",          type:"theory"},
-    {s:15, e:17, sub:"Modular Teaching",  type:"modular"},
+    {s:9,     e:12,    sub:"Clinics",           type:"clinic"},
+    {s:12,    e:13,    sub:"ENT",               type:"theory"},
+    {s:14.25, e:16.25, sub:"Modular Teaching (LH-4, Third Floor)",  type:"modular"},
+    {s:16.25, e:17.25, sub:"Medicine",          type:"theory"},
   ],
   2:[ // Tuesday
-    {s:9,  e:12, sub:"Clinics",                            type:"clinic"},
-    {s:12, e:13, sub:"Community Medicine",                 type:"theory"},
-    {s:14, e:17, sub:"Community Med. Practical/Field work",type:"theory"},
+    {s:9,     e:12,    sub:"Clinics",           type:"clinic"},
+    {s:12,    e:13,    sub:"Community Medicine",type:"theory"},
+    {s:14.25, e:16.25, sub:"Modular Teaching (LH-4, Third Floor)",  type:"modular"},
+    {s:16.25, e:17.25, sub:"Dermatology",       type:"theory"},
   ],
   3:[ // Wednesday
-    {s:9,  e:12, sub:"Clinics",                    type:"clinic"},
-    {s:12, e:13, sub:"ENT",                         type:"theory"},
-    {s:14, e:15, sub:"Dermatology",                 type:"theory"},
-    {s:15, e:17, sub:"Modular Teaching",            type:"modular"},
+    {s:9,     e:12,    sub:"Clinics",           type:"clinic"},
+    {s:12,    e:13,    sub:"ENT",               type:"theory"},
+    {s:14.25, e:17.25, sub:"Community Med. Practical/Field work", type:"theory"},
   ],
   4:[ // Thursday
-    {s:9,  e:12, sub:"Clinics",           type:"clinic"},
-    {s:12, e:13, sub:"Surgery",           type:"theory"},
-    {s:14, e:16, sub:"Modular Teaching",  type:"modular"},
-    {s:16, e:17, sub:"Ophthalmology",     type:"theory"},
+    {s:9,     e:12,    sub:"Clinics",           type:"clinic"},
+    {s:12,    e:13,    sub:"Surgery",           type:"theory"},
+    {s:14.25, e:15.25, sub:"Surgery",           type:"theory"},
+    {s:15.25, e:16.25, sub:"Obstetrics & Gynaecology", type:"theory"},
+    {s:16.25, e:17.25, sub:"Ophthalmology",     type:"theory"},
   ],
   5:[ // Friday
-    {s:9,  e:12, sub:"Clinics",           type:"clinic"},
-    {s:12, e:13, sub:"ENT",               type:"theory"},
-    {s:14, e:15, sub:"Surgery",           type:"theory"},
-    {s:15, e:16, sub:"Obstetrics & Gynaecology",   type:"theory"},
-    {s:16, e:17, sub:"Ophthalmology",              type:"theory"},
+    {s:9,     e:12,    sub:"Clinics",           type:"clinic"},
+    {s:12,    e:13,    sub:"ENT",               type:"theory"},
+    {s:14.25, e:16.25, sub:"Modular Teaching",  type:"modular"},
+    {s:16.25, e:17.25, sub:"Ophthalmology",     type:"theory"},
   ],
   6:[ // Saturday
-    {s:9,  e:12, sub:"Clinics",                    type:"clinic"},
-    {s:12, e:13, sub:"Obstetrics & Gynaecology",    type:"theory"},
+    {s:9,  e:12, sub:"Clinics",                  type:"clinic"},
+    {s:12, e:13, sub:"Obstetrics & Gynaecology", type:"theory"},
   ],
 };
 
@@ -443,48 +445,48 @@ function topicFor(iso,sub){return (TOPICS[iso]&&TOPICS[iso][sub])||null;}
 ───────────────────────────────────────── */
 const WEEK = {
   1:[ // Monday
-    {s:9, e:12, sub:"Clinics",          vt:"clinic",  nmc:"practical"},
-    {s:12,e:13, sub:"ENT",              vt:"theory",  nmc:"theory"},
-    {s:13,e:14, sub:"Free",             vt:"free",    nmc:"none"},
-    {s:14,e:15, sub:"Medicine",         vt:"theory",  nmc:"theory"},
-    {s:15,e:16, sub:"Modular teaching", vt:"modular", nmc:"theory"},
-    {s:16,e:17, sub:"Modular teaching", vt:"modular", nmc:"theory"},
+    {s:9,e:12, sub:"Clinics", vt:"clinic", nmc:"practical"},
+    {s:12,e:13, sub:"ENT", vt:"theory", nmc:"theory"},
+    {s:13,e:14.25, sub:"Free", vt:"free", nmc:"none"},
+    {s:14.25,e:15.25, sub:"Modular teaching", vt:"modular", nmc:"theory"},
+    {s:15.25,e:16.25, sub:"Modular teaching", vt:"modular", nmc:"theory"},
+    {s:16.25,e:17.25, sub:"Medicine", vt:"theory", nmc:"theory"},
   ],
   2:[ // Tuesday
-    {s:9, e:12, sub:"Clinics",                           vt:"clinic",  nmc:"practical"},
-    {s:12,e:13, sub:"Community Medicine",                vt:"theory",  nmc:"theory"},
-    {s:13,e:14, sub:"Free",                              vt:"free",    nmc:"none"},
-    {s:14,e:15, sub:"Community Med. Practical/Field work",vt:"theory", nmc:"theory"},
-    {s:15,e:16, sub:"Community Med. Practical/Field work",vt:"theory", nmc:"theory"},
-    {s:16,e:17, sub:"Community Med. Practical/Field work",vt:"theory", nmc:"theory"},
+    {s:9,e:12, sub:"Clinics", vt:"clinic", nmc:"practical"},
+    {s:12,e:13, sub:"Community Medicine", vt:"theory", nmc:"theory"},
+    {s:13,e:14.25, sub:"Free", vt:"free", nmc:"none"},
+    {s:14.25,e:15.25, sub:"Modular teaching", vt:"modular", nmc:"theory"},
+    {s:15.25,e:16.25, sub:"Modular teaching", vt:"modular", nmc:"theory"},
+    {s:16.25,e:17.25, sub:"Dermatology", vt:"theory", nmc:"theory"},
   ],
   3:[ // Wednesday
-    {s:9, e:12, sub:"Clinics",                    vt:"clinic",  nmc:"practical"},
-    {s:12,e:13, sub:"ENT",                        vt:"theory",  nmc:"theory"},
-    {s:13,e:14, sub:"Free",             vt:"free",    nmc:"none"},
-    {s:14,e:15, sub:"Dermatology",      vt:"theory",  nmc:"theory"},
-    {s:15,e:16, sub:"Modular teaching", vt:"modular", nmc:"theory"},
-    {s:16,e:17, sub:"Modular teaching", vt:"modular", nmc:"theory"},
+    {s:9,e:12, sub:"Clinics", vt:"clinic", nmc:"practical"},
+    {s:12,e:13, sub:"ENT", vt:"theory", nmc:"theory"},
+    {s:13,e:14.25, sub:"Free", vt:"free", nmc:"none"},
+    {s:14.25,e:15.25, sub:"Community Med. Practical/Field work", vt:"theory", nmc:"theory"},
+    {s:15.25,e:16.25, sub:"Community Med. Practical/Field work", vt:"theory", nmc:"theory"},
+    {s:16.25,e:17.25, sub:"Community Med. Practical/Field work", vt:"theory", nmc:"theory"},
   ],
   4:[ // Thursday
-    {s:9, e:12, sub:"Clinics",          vt:"clinic",  nmc:"practical"},
-    {s:12,e:13, sub:"Surgery",          vt:"theory",  nmc:"theory"},
-    {s:13,e:14, sub:"Free",             vt:"free",    nmc:"none"},
-    {s:14,e:15, sub:"Modular teaching", vt:"modular", nmc:"theory"},
-    {s:15,e:16, sub:"Modular teaching", vt:"modular", nmc:"theory"},
-    {s:16,e:17, sub:"Ophthalmology",    vt:"theory",  nmc:"theory"},
+    {s:9,e:12, sub:"Clinics", vt:"clinic", nmc:"practical"},
+    {s:12,e:13, sub:"Surgery", vt:"theory", nmc:"theory"},
+    {s:13,e:14.25, sub:"Free", vt:"free", nmc:"none"},
+    {s:14.25,e:15.25, sub:"Surgery", vt:"theory", nmc:"theory"},
+    {s:15.25,e:16.25, sub:"Obstetrics & Gynaecology", vt:"theory", nmc:"theory"},
+    {s:16.25,e:17.25, sub:"Ophthalmology", vt:"theory", nmc:"theory"},
   ],
   5:[ // Friday
-    {s:9, e:12, sub:"Clinics",          vt:"clinic",  nmc:"practical"},
-    {s:12,e:13, sub:"ENT",              vt:"theory",  nmc:"theory"},
-    {s:13,e:14, sub:"Free",             vt:"free",    nmc:"none"},
-    {s:14,e:15, sub:"Surgery",          vt:"theory",  nmc:"theory"},
-    {s:15,e:16, sub:"Obstetrics & Gynaecology",   vt:"theory",  nmc:"theory"},
-    {s:16,e:17, sub:"Ophthalmology",              vt:"theory",  nmc:"theory"},
+    {s:9,e:12, sub:"Clinics", vt:"clinic", nmc:"practical"},
+    {s:12,e:13, sub:"ENT", vt:"theory", nmc:"theory"},
+    {s:13,e:14.25, sub:"Free", vt:"free", nmc:"none"},
+    {s:14.25,e:15.25, sub:"Modular teaching", vt:"modular", nmc:"theory"},
+    {s:15.25,e:16.25, sub:"Modular teaching", vt:"modular", nmc:"theory"},
+    {s:16.25,e:17.25, sub:"Ophthalmology", vt:"theory", nmc:"theory"},
   ],
   6:[ // Saturday
-    {s:9, e:12, sub:"Clinics",          vt:"clinic",  nmc:"practical"},
-    {s:12,e:13, sub:"Obstetrics & Gynaecology",vt:"theory", nmc:"theory"},
+    {s:9,e:12, sub:"Clinics", vt:"clinic", nmc:"practical"},
+    {s:12,e:13, sub:"Obstetrics & Gynaecology", vt:"theory", nmc:"theory"},
   ],
 };
 
@@ -650,9 +652,10 @@ const C = {
 /* ── helpers ── */
 function pd(str){const[y,m,d]=str.split("-").map(Number);return new Date(y,m-1,d);}
 function tod(n){return new Date(n.getFullYear(),n.getMonth(),n.getDate());}
-function fh(h){return`${h>12?h-12:h===0?12:h}:00 ${h>=12?"PM":"AM"}`;}
 function h12(h){return h>12?h-12:h===0?12:h;}
-function shr(s,e){return`${h12(s)}–${h12(e)}`;}
+function hm(h){const H=Math.floor(h),M=Math.round((h-H)*60);return M?`${h12(H)}:${String(M).padStart(2,"0")}`:`${h12(H)}`;}
+function fh(h){const H=Math.floor(h),M=Math.round((h-H)*60);return`${h12(H)}:${String(M).padStart(2,"0")} ${H>=12?"PM":"AM"}`;}
+function shr(s,e){return`${hm(s)}–${hm(e)}`;}
 function daysUntil(s,n){return Math.round((pd(s)-tod(n))/86400000);}
 function isoDate(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
 function esc(s){return String(s).replace(/'/g,"\\'");}
@@ -789,7 +792,7 @@ function rNow(n){
         </div>`:""}`;
   } else if(h<9){
     ci=`<div class="muted-txt">Classes start at 9:00 AM ☀️</div>`;
-  } else if(h>=17||(dow===6&&h>=13)){
+  } else if(cur>=17.25||(dow===6&&h>=13)){
     ci=`<div class="muted-txt">Classes over for today ✓</div>`;
   } else {
     ci=`<div class="muted-txt">No class right now</div>`;
@@ -899,7 +902,7 @@ function rToday(n){
 function rWeek(n){
   const todayDow=n.getDay();
   let html=card("WEEKLY THEORY SCHEDULE",
-    `<div class="sm" style="margin-top:-4px">Venue: Fourth Floor LH-5 · from 19.10.2026<br>Slots: 9–12 · 12–1 · 1–2 (free) · 2–3 · 3–4 · 4–5</div>`);
+    `<div class="sm" style="margin-top:-4px">Venue: Fourth Floor LH-5 · 16–21.11.2026<br>Modular (Mon/Tue): LH-4, Third Floor<br>Slots: 9–12 · 12–1 · 1–2:15 (free) · 2:15–3:15 · 3:15–4:15 · 4:15–5:15</div>`);
   const z=loadZoneB();
   for(let dow=1;dow<=6;dow++){
     const isToday=dow===todayDow;
